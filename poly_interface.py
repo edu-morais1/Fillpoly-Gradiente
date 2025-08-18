@@ -10,13 +10,10 @@ class TelaDesenho:
         self.canvas.grid(row=0, column=0, sticky="nsew")
 
         self.poligonos = []
-        self.poligono_atual = [] # Agora armazenará (x, y, r, g, b)
+        self.poligono_atual = [] # (x, y, r, g, b)
         self.poligonos_desfeitos = []
-
-        # --- LÓGICA DE COR ATUALIZADA ---
-        # Variável que guarda a cor selecionada pelo usuário.
-        # Começamos com Ciano (0, 255, 255) como cor padrão.
-        self.cor_atual_rgb = (0, 255, 255)
+        
+        self.cor_atual_rgb = (0, 255, 255) #Ciano
 
         self.desenhar_arestas = tk.BooleanVar(value=True)
         self.canvas.bind("<Button-1>", self.adicionar_vertice)
@@ -31,7 +28,7 @@ class TelaDesenho:
         self.botao_cor_vertice = tk.Button(self.frame_botoes, text="Escolher Cor do Vértice", command=self.escolher_cor_vertice)
         self.botao_cor_vertice.grid(row=0, column=0, pady=5, sticky="ew")
         
-        # Label que funciona como um "mostruário" da cor atual
+        # Label que mostra a cor atual
         self.swatch_cor = tk.Label(self.frame_botoes, text="    ", bg=_rgb_to_hex(*self.cor_atual_rgb))
         self.swatch_cor.grid(row=1, column=0, pady=(0, 10), sticky="ew")
 
